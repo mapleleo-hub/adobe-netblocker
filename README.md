@@ -17,6 +17,19 @@ InDesign / Acrobat / Creative Cloud / CoreSync 等），为其创建 **程序级
 2. **双击 run-oneclick.bat** —— 自动申请管理员权限，扫描并断网，回显结果。
 3. 想恢复联网：**双击 run-unblock.bat**。
 
+## 另一台电脑：真正的一句话用法
+
+把这句话原样发给那台电脑上的 AI agent 即可：
+
+> 帮我用 adobe-netblocker 这个项目把 Adobe 断网：git clone https://github.com/mapleleo-hub/adobe-netblocker.git 然后以管理员运行 oneclick.ps1 -NonInteractive
+
+或者人自己执行（管理员 PowerShell，免 git）：
+
+```powershell
+$env:AB_REPO_RAW='https://raw.githubusercontent.com/mapleleo-hub/adobe-netblocker/main'
+iwr $env:AB_REPO_RAW/install.ps1 -UseBasicParsing | iex
+```
+
 ## 让 AI agent 跑（另一台电脑）
 
 把仓库地址丢给 agent，说一句「**帮我用 adobe-netblocker 这个项目把 Adobe 断网**」即可。

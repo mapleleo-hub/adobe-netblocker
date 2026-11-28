@@ -1,11 +1,11 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   远程安装并运行 Adobe 断网（供 AI agent 或用户一行调用）。
 .DESCRIPTION
   从 GitHub 下载本仓库源码到临时目录，然后执行 oneclick。
   用法（管理员 PowerShell）：
-    iwr https://raw.githubusercontent.com/<USER>/<REPO>/main/install.ps1 -UseBasicParsing | iex
+    iwr https://raw.githubusercontent.com/mapleleo-hub/adobe-netblocker/main/install.ps1 -UseBasicParsing | iex
   可选环境变量：AB_REPO_RAW 覆盖仓库 raw 基地址。
 #>
 $ErrorActionPreference = 'Stop'
@@ -23,7 +23,7 @@ if(-not $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)){
 $raw = $env:AB_REPO_RAW
 if(-not $raw){
   Write-Host '请设置环境变量 AB_REPO_RAW 指向本仓库 raw 基地址，例如：' -ForegroundColor Yellow
-  Write-Host '  https://raw.githubusercontent.com/<USER>/<REPO>/main' -ForegroundColor Yellow
+  Write-Host '  https://raw.githubusercontent.com/mapleleo-hub/adobe-netblocker/main' -ForegroundColor Yellow
   throw 'AB_REPO_RAW 未设置'
 }
 
