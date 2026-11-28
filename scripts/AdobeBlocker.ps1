@@ -122,7 +122,7 @@ function Get-CandidateRoots {
   )){ if($d -and (Test-Path $d)){ $roots.Add($d) } }
 
   # 3c. 通用：在每个固定盘根往下 2 层内，找名字以 Adobe 开头的目录作为候选根。
-  #     这样无论装在哪（如 D:\adobe\Adobe、D:\adobe\au），只要目录名带 Adobe 就能覆盖。
+  #     这样无论装在哪（自定义安装目录、非系统盘等），只要目录名带 Adobe 就能覆盖。
   $fixedDrives = Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue |
                  Where-Object { $_.Root -match '^[A-Za-z]:\\' } | Select-Object -ExpandProperty Root
   foreach($drv in $fixedDrives){
